@@ -1,0 +1,6 @@
+.merchant-info-item {
+  @apply border-b-stroke/100 border-b flex flex-row justify-between pb-3 gap-5;
+}
+.merchant-info-item span:nth-child(2) {
+  @apply text-right;
+}

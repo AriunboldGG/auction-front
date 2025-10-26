@@ -1,0 +1,2174 @@
+# This file was generated. Do not edit manually.
+
+schema {
+    query: Query
+    mutation: Mutation
+}
+
+"Requires that exactly one field must be supplied and that field must not be `null`."
+directive @oneOf on INPUT_OBJECT
+
+"An object with an ID."
+interface BaseModelInterface {
+    createdAt: ISO8601DateTime!
+    "ID of the object."
+    id: ID!
+    updatedAt: ISO8601DateTime!
+}
+
+"An object with an ID."
+interface Node {
+    "ID of the object."
+    id: ID!
+}
+
+"Union type for Transaction source"
+union TransactionSourceUnion = Account | User
+
+type Account implements BaseModelInterface & Node {
+    bank: Bank!
+    bankId: ID!
+    createdAt: ISO8601DateTime!
+    currency: String
+    "ID of the object."
+    id: ID!
+    isActive: Boolean
+    isConfirm: Boolean
+    isDefault: Boolean
+    name: String!
+    number: String!
+    owner: User!
+    ownerId: ID!
+    ownerType: String!
+    position: Int
+    preferences: JSON
+    updatedAt: ISO8601DateTime!
+}
+
+"The connection type for Account."
+type AccountConnection {
+    "A list of edges."
+    edges: [AccountEdge!]!
+    "Metric response for chart / reporting"
+    metrics(dateField: String!, granularity: MetricGranularity!, sumField: String): [MetricResponse!]!
+    "A list of nodes."
+    nodes: [Account!]!
+    "Information to aid in pagination."
+    pageInfo: PageInfo!
+    sum(field: String!): Float!
+    totalCount: Int!
+}
+
+"An edge in a connection."
+type AccountEdge {
+    "A cursor for use in pagination."
+    cursor: String!
+    "The item at the end of the edge."
+    node: Account!
+}
+
+type Bank implements BaseModelInterface & Node {
+    code: String!
+    createdAt: ISO8601DateTime!
+    icon: Image
+    "ID of the object."
+    id: ID!
+    isActive: Boolean!
+    name: String!
+    preferences: JSON
+    swiftCode: String
+    updatedAt: ISO8601DateTime!
+}
+
+"The connection type for Bank."
+type BankConnection {
+    "A list of edges."
+    edges: [BankEdge!]!
+    "Metric response for chart / reporting"
+    metrics(dateField: String!, granularity: MetricGranularity!, sumField: String): [MetricResponse!]!
+    "A list of nodes."
+    nodes: [Bank!]!
+    "Information to aid in pagination."
+    pageInfo: PageInfo!
+    sum(field: String!): Float!
+    totalCount: Int!
+}
+
+"An edge in a connection."
+type BankEdge {
+    "A cursor for use in pagination."
+    cursor: String!
+    "The item at the end of the edge."
+    node: Bank!
+}
+
+type BankTransaction implements BaseModelInterface & Node {
+    account: String
+    amount: Float
+    cgw: Cgw
+    createdAt: ISO8601DateTime!
+    customDescription: String
+    customerAccount: String
+    customerBank: String
+    customerName: String
+    description: String
+    "ID of the object."
+    id: ID!
+    isCaptured: Boolean
+    isCredit: Boolean!
+    number: String
+    preferences: JSON
+    ref: String
+    target: Node
+    targetId: ID
+    targetType: String
+    transactionDate: ISO8601DateTime
+    updatedAt: ISO8601DateTime!
+}
+
+"The connection type for BankTransaction."
+type BankTransactionConnection {
+    "A list of edges."
+    edges: [BankTransactionEdge!]!
+    "Metric response for chart / reporting"
+    metrics(dateField: String!, granularity: MetricGranularity!, sumField: String): [MetricResponse!]!
+    "A list of nodes."
+    nodes: [BankTransaction!]!
+    "Information to aid in pagination."
+    pageInfo: PageInfo!
+    sum(field: String!): Float!
+    totalCount: Int!
+}
+
+"An edge in a connection."
+type BankTransactionEdge {
+    "A cursor for use in pagination."
+    cursor: String!
+    "The item at the end of the edge."
+    node: BankTransaction!
+}
+
+type BankTransfer implements BaseModelInterface & Node {
+    accountName: String
+    accountNumber: String
+    amount: Float
+    bankCode: String
+    cgw: Cgw
+    cgwId: ID
+    createdAt: ISO8601DateTime!
+    currency: String
+    description: String
+    "ID of the object."
+    id: ID!
+    number: String!
+    preferences: JSON
+    response: JSON
+    status: BankTransferStatus
+    targetId: Int
+    targetType: String
+    updatedAt: ISO8601DateTime!
+}
+
+"The connection type for BankTransfer."
+type BankTransferConnection {
+    "A list of edges."
+    edges: [BankTransferEdge!]!
+    "Metric response for chart / reporting"
+    metrics(dateField: String!, granularity: MetricGranularity!, sumField: String): [MetricResponse!]!
+    "A list of nodes."
+    nodes: [BankTransfer!]!
+    "Information to aid in pagination."
+    pageInfo: PageInfo!
+    sum(field: String!): Float!
+    totalCount: Int!
+}
+
+"An edge in a connection."
+type BankTransferEdge {
+    "A cursor for use in pagination."
+    cursor: String!
+    "The item at the end of the edge."
+    node: BankTransfer!
+}
+
+"File attachment blob"
+type Blob {
+    byteSize: Int
+    checkSum: String
+    contentType: String
+    filename: String
+    key: String
+    metadata: JSON
+    serviceName: String
+}
+
+type Category implements BaseModelInterface & Node {
+    createdAt: ISO8601DateTime!
+    "ID of the object."
+    id: ID!
+    name: String!
+    orderIdx: Int!
+    slug: String!
+    status: Boolean!
+    updatedAt: ISO8601DateTime!
+}
+
+"The connection type for Category."
+type CategoryConnection {
+    "A list of edges."
+    edges: [CategoryEdge!]!
+    "Metric response for chart / reporting"
+    metrics(dateField: String!, granularity: MetricGranularity!, sumField: String): [MetricResponse!]!
+    "A list of nodes."
+    nodes: [Category!]!
+    "Information to aid in pagination."
+    pageInfo: PageInfo!
+    sum(field: String!): Float!
+    totalCount: Int!
+}
+
+"An edge in a connection."
+type CategoryEdge {
+    "A cursor for use in pagination."
+    cursor: String!
+    "The item at the end of the edge."
+    node: Category!
+}
+
+type Cgw implements BaseModelInterface & Node {
+    balance: Float
+    createdAt: ISO8601DateTime!
+    "ID of the object."
+    id: ID!
+    isCredit: Boolean!
+    minBalance: Float
+    name: String!
+    preferences: JSON
+    status: BankCgwStatus!
+    transferAccount: String
+    transferPassword: String
+    transferUsername: String
+    type: String!
+    updatedAt: ISO8601DateTime!
+}
+
+"The connection type for Cgw."
+type CgwConnection {
+    "A list of edges."
+    edges: [CgwEdge!]!
+    "Metric response for chart / reporting"
+    metrics(dateField: String!, granularity: MetricGranularity!, sumField: String): [MetricResponse!]!
+    "A list of nodes."
+    nodes: [Cgw!]!
+    "Information to aid in pagination."
+    pageInfo: PageInfo!
+    sum(field: String!): Float!
+    totalCount: Int!
+}
+
+"An edge in a connection."
+type CgwEdge {
+    "A cursor for use in pagination."
+    cursor: String!
+    "The item at the end of the edge."
+    node: Cgw!
+}
+
+type ConfirmableToken implements BaseModelInterface & Node {
+    "App redirect screen for mail OTP confirmation"
+    appScreen: String
+    attempts: Int!
+    confirmable: Node
+    confirmedAt: ISO8601DateTime
+    createdAt: ISO8601DateTime!
+    expireAt: ISO8601DateTime
+    expired: Boolean!
+    generatedAt: ISO8601DateTime
+    "ID of the object."
+    id: ID!
+    key: String!
+    updatedAt: ISO8601DateTime!
+}
+
+type Email implements BaseModelInterface & Node {
+    confirmed: Boolean!
+    confirmedAt: ISO8601DateTime
+    createdAt: ISO8601DateTime!
+    email: String!
+    "ID of the object."
+    id: ID!
+    isDefault: Boolean!
+    updatedAt: ISO8601DateTime!
+    userId: ID
+}
+
+type Image {
+    attachmentContentType: String
+    attachmentFileName: String
+    attachmentFileSize(unit: String): Float
+    attachmentId: ID
+    blob: Blob
+    createdAt: ISO8601DateTime
+    name: String
+    signedId: ID
+    url(
+        "Extracts an area from an image. The first two arguments are the left and top edges of area to extract, while the last two arguments are the width and height of the area to extract."
+        crop: [Int!],
+        format: String,
+        "Image quality: 0-100"
+        quality: Int = 80,
+        "Resizes the image to fit within the specified dimensions while retaining the original aspect ratio. If necessary, will pad the remaining area with transparent color if source image has alpha channel, black otherwise."
+        resizeAndPad: [Int!],
+        "Resizes the image to fill the specified dimensions while retaining the original aspect ratio. If necessary, will crop the image in the larger dimension."
+        resizeToFill: [Int!],
+        "Resizes the image to fit within the specified dimensions while retaining the original aspect ratio.Will downsize the image if it's larger than the specified dimensions or upsize if it's smaller."
+        resizeToFit: [Int!],
+        "Downsizes the image to fit within the specified dimensions while retaining the original aspect ratio.Will only resize the image if it's larger than the specified dimensions."
+        resizeToLimit: [Int!]
+    ): String
+}
+
+type JobStatus implements BaseModelInterface & Node {
+    arguments: JSON
+    at: Int
+    completedAt: ISO8601DateTime
+    createdAt: ISO8601DateTime!
+    errorMessage: String
+    file: String
+    "ID of the object."
+    id: ID!
+    jobId: String
+    jobType: String
+    merchantId: ID
+    message: String
+    percentComplete: Int
+    result: JSON
+    startedAt: ISO8601DateTime
+    status: String!
+    storeId: ID
+    total: Int
+    updatedAt: ISO8601DateTime!
+    userId: ID
+}
+
+"The connection type for JobStatus."
+type JobStatusConnection {
+    "A list of edges."
+    edges: [JobStatusEdge!]!
+    "Metric response for chart / reporting"
+    metrics(dateField: String!, granularity: MetricGranularity!, sumField: String): [MetricResponse!]!
+    "A list of nodes."
+    nodes: [JobStatus!]!
+    "Information to aid in pagination."
+    pageInfo: PageInfo!
+    sum(field: String!): Float!
+    totalCount: Int!
+}
+
+"An edge in a connection."
+type JobStatusEdge {
+    "A cursor for use in pagination."
+    cursor: String!
+    "The item at the end of the edge."
+    node: JobStatus!
+}
+
+"Generic response for a chart / metric"
+type MetricResponse {
+    label: String!
+    value: Float!
+}
+
+type Mutation {
+    "Target payment capture by custom_description"
+    assignBankTransaction(
+        "Parameters for assignBankTransaction"
+        input: assignBankTransactionInput!
+    ): BankTransaction
+    assignPayment(
+        "Parameters for assignPayment"
+        input: assignPaymentInput!
+    ): Payment
+    "Authorize Withdraw from Fiat Wallet"
+    authorizeWalletWithdraw(
+        "Parameters for authorizeWalletWithdraw"
+        input: authorizeWalletWithdrawInput!
+    ): Boolean
+    "Create bank account"
+    bankAccountCreate(
+        "Parameters for bankAccountCreate"
+        input: bankAccountCreateInput!
+    ): Account
+    "Deactivate bank account"
+    bankAccountDeactivate(
+        "Parameters for bankAccountDeactivate"
+        input: bankAccountDeactivateInput!
+    ): Account
+    "Destroy bank account"
+    bankAccountDestroy(
+        "Parameters for bankAccountDestroy"
+        input: bankAccountDestroyInput!
+    ): Boolean
+    "Make bank account default"
+    bankAccountMakeDefault(
+        "Parameters for bankAccountMakeDefault"
+        input: bankAccountMakeDefaultInput!
+    ): Account
+    "Update bank account"
+    bankAccountUpdate(
+        "Parameters for bankAccountUpdate"
+        input: bankAccountUpdateInput!
+    ): Account
+    "Create bank Cgw"
+    bankCgwCreate(
+        "Parameters for bankCgwCreate"
+        input: bankCgwCreateInput!
+    ): Cgw
+    "Get statements from bank Cgw"
+    bankCgwStatements(
+        "Parameters for bankCgwStatements"
+        input: bankCgwStatementsInput!
+    ): [BankTransaction!]
+    "Update bank Cgw"
+    bankCgwUpdate(
+        "Parameters for bankCgwUpdate"
+        input: bankCgwUpdateInput!
+    ): Cgw
+    "Target payment capture by custom_description"
+    bankTransactionCaptureManual(
+        "Parameters for bankTransactionCaptureManual"
+        input: bankTransactionCaptureManualInput!
+    ): BankTransaction
+    "Simulation of creating transaction by Bank::Cgw"
+    bankTransactionMock(
+        "Parameters for bankTransactionMock"
+        input: bankTransactionMockInput!
+    ): JSON
+    bankTransferResend(
+        "Parameters for bankTransferResend"
+        input: bankTransferResendInput!
+    ): BankTransfer
+    "Update bank"
+    bankUpdate(
+        "Parameters for bankUpdate"
+        input: bankUpdateInput!
+    ): Bank
+    "Check account name by account number"
+    checkAccountName(
+        "Parameters for checkAccountName"
+        input: checkAccountNameInput!
+    ): String
+    "Used to confirm email, phone, etc. If the confirmation is successful, it will return the signed id for approved objects"
+    confirmableConfirm(
+        "Parameters for confirmableConfirm"
+        input: confirmableConfirmInput!
+    ): ID
+    "Resend confirmation email, phone, etc."
+    confirmableResend(
+        "Parameters for confirmableResend"
+        input: confirmableResendInput!
+    ): ID
+    create(
+        "Parameters for Create"
+        input: CreateInput!
+    ): Category
+    cronCreate(
+        "Parameters for cronCreate"
+        input: cronCreateInput!
+    ): Boolean
+    destroy(
+        "Parameters for Destroy"
+        input: DestroyInput!
+    ): Boolean
+    "Start registration flow by email. Returns phone confirmable id. If user already logged in it will add email to user"
+    emailRegister(
+        "Parameters for emailRegister"
+        input: emailRegisterInput!
+    ): ID!
+    generateCheckSum(
+        "Parameters for generateCheckSum"
+        input: generateCheckSumInput!
+    ): String
+    generateLoanReport(
+        "Parameters for generateLoanReport"
+        input: generateLoanReportInput!
+    ): JobStatus
+    "Start registration flow by phone. Returns phone confirmable id. If user already logged in it will add phone to user"
+    mobileRegister(
+        "Parameters for mobileRegister"
+        input: mobileRegisterInput!
+    ): ID!
+    "Change user password"
+    passwordChange(
+        "Parameters for passwordChange"
+        input: passwordChangeInput!
+    ): User
+    "check user's password valid or not"
+    passwordCheck(
+        "Parameters for passwordCheck"
+        input: passwordCheckInput!
+    ): Boolean
+    "Password forget mutation"
+    passwordForget(
+        "Parameters for passwordForget"
+        input: passwordForgetInput!
+    ): ID
+    "Set password and create user"
+    passwordRegister(
+        "Parameters for passwordRegister"
+        input: passwordRegisterInput!
+    ): ID!
+    "Recreate user password"
+    passwordReset(
+        "Parameters for passwordReset"
+        input: passwordResetInput!
+    ): ID
+    paymentMethodCreate(
+        "Parameters for paymentMethodCreate"
+        input: paymentMethodCreateInput!
+    ): PaymentMethod
+    paymentMethodUpdate(
+        "Parameters for paymentMethodUpdate"
+        input: paymentMethodUpdateInput!
+    ): PaymentMethod
+    paymentPaymentCapture(
+        "Parameters for paymentPaymentCapture"
+        input: paymentPaymentCaptureInput!
+    ): Payment
+    paymentPaymentCreate(
+        "Parameters for paymentPaymentCreate"
+        input: paymentPaymentCreateInput!
+    ): Payment
+    update(
+        "Parameters for Update"
+        input: UpdateInput!
+    ): Category
+    "Update verified"
+    userChangeState(
+        "Parameters for userChangeState"
+        input: userChangeStateInput!
+    ): User
+    "Invite user from merchant and user signup."
+    userCreate(
+        "Parameters for userCreate"
+        input: userCreateInput!
+    ): ID
+    "Delete user info"
+    userDelete(
+        "Parameters for userDelete"
+        input: userDeleteInput!
+    ): User
+    "Disable user"
+    userDisable(
+        "Parameters for userDisable"
+        input: userDisableInput!
+    ): User
+    userFindByPhone(
+        "Parameters for userFindByPhone"
+        input: userFindByPhoneInput!
+    ): User
+    "Update user info"
+    userUpdate(
+        "Parameters for UserUpdate"
+        input: UserUpdateInput!
+    ): User
+    walletTransactionChange(
+        "Parameters for walletTransactionChange"
+        input: walletTransactionChangeInput!
+    ): Transaction
+    withdraw(
+        "Parameters for Withdraw"
+        input: WithdrawInput!
+    ): Transaction
+}
+
+type Notification implements BaseModelInterface & Node {
+    appUrl: String
+    createdAt: ISO8601DateTime!
+    data: JSON
+    eventId: ID
+    "ID of the object."
+    id: ID!
+    message: String
+    readAt: ISO8601DateTime
+    recipientId: ID
+    recipientType: String
+    recordId: ID
+    recordType: String
+    seenAt: ISO8601DateTime
+    title: String
+    type: String
+    updatedAt: ISO8601DateTime!
+    webUrl: String
+}
+
+"The connection type for Notification."
+type NotificationConnection {
+    "A list of edges."
+    edges: [NotificationEdge!]!
+    "Metric response for chart / reporting"
+    metrics(dateField: String!, granularity: MetricGranularity!, sumField: String): [MetricResponse!]!
+    "A list of nodes."
+    nodes: [Notification!]!
+    "Information to aid in pagination."
+    pageInfo: PageInfo!
+    sum(field: String!): Float!
+    totalCount: Int!
+}
+
+"An edge in a connection."
+type NotificationEdge {
+    "A cursor for use in pagination."
+    cursor: String!
+    "The item at the end of the edge."
+    node: Notification!
+}
+
+"Information about pagination in a connection."
+type PageInfo {
+    "When paginating forwards, the cursor to continue."
+    endCursor: String
+    "When paginating forwards, are there more items?"
+    hasNextPage: Boolean!
+    "When paginating backwards, are there more items?"
+    hasPreviousPage: Boolean!
+    "When paginating backwards, the cursor to continue."
+    startCursor: String
+}
+
+type Payment implements BaseModelInterface & Node {
+    amount: Float
+    captured: Boolean!
+    createdAt: ISO8601DateTime!
+    cvvResponseMessage: String
+    "ID of the object."
+    id: ID!
+    "Return Associated Payment method"
+    method: PaymentMethod
+    methodFee: Float
+    methodId: ID
+    number: String
+    ownerId: ID
+    ownerType: String
+    preferences: JSON
+    "Return Remote Response"
+    remoteResponse: JSON
+    "Return Associated Payment source"
+    source: PaymentSource
+    sourceId: ID
+    state: PaymentState
+    targetId: ID
+    targetType: String
+    updatedAt: ISO8601DateTime!
+}
+
+"The connection type for Payment."
+type PaymentConnection {
+    "A list of edges."
+    edges: [PaymentEdge!]!
+    "Metric response for chart / reporting"
+    metrics(dateField: String!, granularity: MetricGranularity!, sumField: String): [MetricResponse!]!
+    "A list of nodes."
+    nodes: [Payment!]!
+    "Information to aid in pagination."
+    pageInfo: PageInfo!
+    sum(field: String!): Float!
+    totalCount: Int!
+}
+
+"An edge in a connection."
+type PaymentEdge {
+    "A cursor for use in pagination."
+    cursor: String!
+    "The item at the end of the edge."
+    node: Payment!
+}
+
+type PaymentMethod implements BaseModelInterface & Node {
+    createdAt: ISO8601DateTime!
+    currency: String
+    description: String
+    feeAmount: Float
+    feeType: String
+    "ID of the object."
+    id: ID!
+    image: Image
+    name: String!
+    preferences: JSON
+    status: MethodStatus!
+    type: String!
+    updatedAt: ISO8601DateTime!
+}
+
+"The connection type for PaymentMethod."
+type PaymentMethodConnection {
+    "A list of edges."
+    edges: [PaymentMethodEdge!]!
+    "Metric response for chart / reporting"
+    metrics(dateField: String!, granularity: MetricGranularity!, sumField: String): [MetricResponse!]!
+    "A list of nodes."
+    nodes: [PaymentMethod!]!
+    "Information to aid in pagination."
+    pageInfo: PageInfo!
+    sum(field: String!): Float!
+    totalCount: Int!
+}
+
+"An edge in a connection."
+type PaymentMethodEdge {
+    "A cursor for use in pagination."
+    cursor: String!
+    "The item at the end of the edge."
+    node: PaymentMethod!
+}
+
+type PaymentSource implements BaseModelInterface & Node {
+    createdAt: ISO8601DateTime!
+    customerProfileId: String
+    "ID of the object."
+    id: ID!
+    idx: String
+    idx2: String
+    preferences: JSON
+    qrData: String
+    type: String
+    updatedAt: ISO8601DateTime!
+    "Return Associated User"
+    user: User!
+    userId: ID!
+}
+
+"The connection type for PaymentSource."
+type PaymentSourceConnection {
+    "A list of edges."
+    edges: [PaymentSourceEdge!]!
+    "Metric response for chart / reporting"
+    metrics(dateField: String!, granularity: MetricGranularity!, sumField: String): [MetricResponse!]!
+    "A list of nodes."
+    nodes: [PaymentSource!]!
+    "Information to aid in pagination."
+    pageInfo: PageInfo!
+    sum(field: String!): Float!
+    totalCount: Int!
+}
+
+"An edge in a connection."
+type PaymentSourceEdge {
+    "A cursor for use in pagination."
+    cursor: String!
+    "The item at the end of the edge."
+    node: PaymentSource!
+}
+
+type Phone implements BaseModelInterface & Node {
+    carrier: String
+    confirmed: Boolean!
+    confirmedAt: ISO8601DateTime
+    createdAt: ISO8601DateTime!
+    "ID of the object."
+    id: ID!
+    isDefault: Boolean!
+    phone: String!
+    updatedAt: ISO8601DateTime!
+    userId: ID
+}
+
+"The connection type for Phone."
+type PhoneConnection {
+    "A list of edges."
+    edges: [PhoneEdge!]!
+    "Metric response for chart / reporting"
+    metrics(dateField: String!, granularity: MetricGranularity!, sumField: String): [MetricResponse!]!
+    "A list of nodes."
+    nodes: [Phone!]!
+    "Information to aid in pagination."
+    pageInfo: PageInfo!
+    sum(field: String!): Float!
+    totalCount: Int!
+}
+
+"An edge in a connection."
+type PhoneEdge {
+    "A cursor for use in pagination."
+    cursor: String!
+    "The item at the end of the edge."
+    node: Phone!
+}
+
+type Query {
+    "Returns list of bank accounts"
+    bankAccounts(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        filter: AccountFilter,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): AccountConnection!
+    "Returns search results of bank accounts"
+    bankAccountsSearch(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        filter: AccountFilter,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): AccountConnection!
+    "Returns list of bank transactions"
+    bankTransactions(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        filter: BankTransactionFilter,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): BankTransactionConnection!
+    "Returns list of bank transfers"
+    bankTransfers(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        filter: BankTransferFilter,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): BankTransferConnection!
+    "Returns list of bank"
+    banks(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        filter: BankFilter,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): BankConnection!
+    "Return a list of categories"
+    categories(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        filter: CategoryFilter,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): CategoryConnection!
+    "Returns list of bank cgw"
+    cgws(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        filter: CgwFilter,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): CgwConnection!
+    "Return a confirmation detail info"
+    confirmation(id: ID!): ConfirmableToken
+    "Return a confirmable detail info by token"
+    confirmationToken(token: String!): ConfirmableToken
+    "Background job statuses"
+    jobLogs(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        filter: JobStatusFilter,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): JobStatusConnection!
+    "Return current logged in user info"
+    me: User
+    "Fetches an object given its ID."
+    node(
+        "ID of the object."
+        id: ID!
+    ): Node
+    "Fetches a list of objects given a list of IDs."
+    nodes(
+        "ID of the object."
+        ids: [ID!]!
+    ): [Node!]
+    "Returns list of notifications"
+    notifications(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): NotificationConnection
+    "Returns list of payment methods"
+    paymentMethods(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        filter: PaymentMethodFilter,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): PaymentMethodConnection!
+    "Returns list of payment payment"
+    paymentPayments(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        filter: PaymentPaymentFilter,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): PaymentConnection!
+    "Returns list of payment sources"
+    paymentSources(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        filter: PaymentSourceFilter,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): PaymentSourceConnection!
+    "Returns list of phones"
+    phones(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        filter: PhoneFilter,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): PhoneConnection!
+    "Returns list of users"
+    users(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        filter: UserFilter,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): UserConnection!
+    "Return VAT payer info"
+    vatPayerInfo(registerNumber: String!): JSON
+    "Return list of wallet transactions"
+    walletTransactions(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        filter: WalletTransactionFilter,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): TransactionConnection!
+    "Return list of wallets"
+    wallets(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        filter: WalletFilter,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): WalletConnection!
+}
+
+type Transaction implements BaseModelInterface & Node {
+    amount: Float
+    authorizedById: ID
+    balance: Float
+    category: TransactionCategory
+    createdAt: ISO8601DateTime!
+    description: String
+    due: ISO8601DateTime
+    dueDate: ISO8601DateTime
+    icon: Image
+    "ID of the object."
+    id: ID!
+    image: Image
+    merchantFee: Float
+    number: String!
+    preferences: JSON
+    relatedAccount: String
+    relatedAccountName: String
+    relatedBank: String
+    "Returns list of settlement transactions"
+    sales(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        filter: WalletTransactionFilter,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): TransactionConnection!
+    source: TransactionSourceUnion
+    sourceId: ID
+    sourceType: String
+    status: TransactionStatus!
+    transactionAt: ISO8601DateTime
+    transactionFee: Float
+    typeCode: WalletTransactionTypeCode
+    updatedAt: ISO8601DateTime!
+    user: User
+    wallet: Wallet!
+    walletId: ID!
+    withdrawalTransaction: Transaction
+    withdrawalTransactionId: ID
+}
+
+"The connection type for Transaction."
+type TransactionConnection {
+    "A list of edges."
+    edges: [TransactionEdge!]!
+    "Metric response for chart / reporting"
+    metrics(dateField: String!, granularity: MetricGranularity!, sumField: String): [MetricResponse!]!
+    "A list of nodes."
+    nodes: [Transaction!]!
+    "Information to aid in pagination."
+    pageInfo: PageInfo!
+    sum(field: String!): Float!
+    totalCount: Int!
+}
+
+"An edge in a connection."
+type TransactionEdge {
+    "A cursor for use in pagination."
+    cursor: String!
+    "The item at the end of the edge."
+    node: Transaction!
+}
+
+type User implements BaseModelInterface & Node {
+    avatar: Image
+    bankAccount: Account
+    bankAccounts: [Account!]
+    banks: [Bank!]
+    createdAt: ISO8601DateTime!
+    currentSignInAt: ISO8601DateTime
+    currentSignInIp: String
+    email: String
+    emailConfirmed: Boolean
+    failedAttempts: Int
+    firstName: String
+    fullName: String
+    "ID of the object."
+    id: ID!
+    lastName: String
+    lastSignInAt: ISO8601DateTime
+    lastSignInIp: String
+    location: String
+    lockedAt: ISO8601DateTime
+    "Returns list of notifications"
+    notifications(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): NotificationConnection
+    phone: String
+    phoneConfirmed: Boolean
+    preferences: JSON
+    rememberCreatedAt: ISO8601DateTime
+    role: Role
+    signInCount: Int
+    status: Status
+    updatedAt: ISO8601DateTime!
+    userEmails: [Email!]!
+    userPhones: [Phone!]!
+    username: String
+    "Fiat wallet associated with the user"
+    wallet: Wallet
+    "Returns list of transactions"
+    walletTransactions(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        filter: WalletTransactionFilter,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): TransactionConnection!
+}
+
+"The connection type for User."
+type UserConnection {
+    "A list of edges."
+    edges: [UserEdge!]!
+    "Metric response for chart / reporting"
+    metrics(dateField: String!, granularity: MetricGranularity!, sumField: String): [MetricResponse!]!
+    "A list of nodes."
+    nodes: [User!]!
+    "Information to aid in pagination."
+    pageInfo: PageInfo!
+    sum(field: String!): Float!
+    totalCount: Int!
+}
+
+"An edge in a connection."
+type UserEdge {
+    "A cursor for use in pagination."
+    cursor: String!
+    "The item at the end of the edge."
+    node: User!
+}
+
+type Wallet implements BaseModelInterface & Node {
+    account: String
+    availableAmount: Float
+    balance: Float
+    createdAt: ISO8601DateTime!
+    currency: String
+    expiresAt: ISO8601DateTime
+    freezeAmount: Float
+    "ID of the object."
+    id: ID!
+    lockedAmount: Float
+    name: String
+    owner: Node
+    preferences: JSON
+    startsDate: ISO8601DateTime
+    status: WalletStatus
+    "Returns list of transactions"
+    transactions(
+        "Returns the elements in the list that come after the specified cursor."
+        after: String,
+        "Returns the elements in the list that come before the specified cursor."
+        before: String,
+        filter: WalletTransactionFilter,
+        "Returns the first _n_ elements from the list."
+        first: Int,
+        "Returns the last _n_ elements from the list."
+        last: Int,
+        "Returns the elements skipping _n_ from the list."
+        offset: Int,
+        "Sorting functionality"
+        sort: SortFilter
+    ): TransactionConnection!
+    type: String
+    updatedAt: ISO8601DateTime!
+}
+
+"The connection type for Wallet."
+type WalletConnection {
+    "A list of edges."
+    edges: [WalletEdge!]!
+    "Metric response for chart / reporting"
+    metrics(dateField: String!, granularity: MetricGranularity!, sumField: String): [MetricResponse!]!
+    "A list of nodes."
+    nodes: [Wallet!]!
+    "Information to aid in pagination."
+    pageInfo: PageInfo!
+    sum(field: String!): Float!
+    totalCount: Int!
+}
+
+"An edge in a connection."
+type WalletEdge {
+    "A cursor for use in pagination."
+    cursor: String!
+    "The item at the end of the edge."
+    node: Wallet!
+}
+
+enum BankCgwStatus {
+    "active"
+    active
+    "failed"
+    failed
+    "inactive"
+    inactive
+    "out_of_balance"
+    out_of_balance
+}
+
+enum BankTransferStatus {
+    "failed"
+    failed
+    "pending"
+    pending
+    "sending"
+    sending
+    "sent"
+    sent
+}
+
+"User state change event"
+enum ChangeStateAction {
+    "approved_requested"
+    approved_requested
+    "identity_failed"
+    identity_failed
+    "identity_signature_failed"
+    identity_signature_failed
+    "missing_documents"
+    missing_documents
+    "reject"
+    reject
+    "signature_failed"
+    signature_failed
+    "verify"
+    verify
+}
+
+enum MethodStatus {
+    "active"
+    active
+    "inactive"
+    inactive
+    "test"
+    test
+}
+
+enum MetricGranularity {
+    "DAY"
+    day
+    "HOUR"
+    hour
+    "MONTH"
+    month
+    "WEEK"
+    week
+    "YEAR"
+    year
+}
+
+enum PaymentState {
+    checkout
+    completed
+    failed
+    pending
+    processing
+    refunded
+    void
+}
+
+"Receive Confirmable token channel"
+enum ReceiveTokenChannel {
+    "email"
+    email
+    "phone"
+    phone
+}
+
+enum Role {
+    "admin"
+    admin
+    "buyer"
+    buyer
+    "seller"
+    seller
+}
+
+"Sort Direction"
+enum SortDirection {
+    "Ascending"
+    asc
+    "Descending"
+    desc
+}
+
+enum Status {
+    "active"
+    active
+    "in_active"
+    in_active
+}
+
+enum TransactionCategory {
+    "admin"
+    admin
+    "deposit"
+    deposit
+    "locked"
+    locked
+    "unlock"
+    unlock
+    "withdraw"
+    withdraw
+}
+
+enum TransactionStatus {
+    "authorized"
+    authorized
+    "pending"
+    pending
+    "rejected"
+    rejected
+}
+
+enum WalletStatus {
+    "active"
+    active
+    "closed"
+    closed
+    "locked"
+    locked
+}
+
+enum WalletTransactionTypeCode {
+    "credit"
+    credit
+    "debit"
+    debit
+}
+
+"An ISO 8601-encoded date"
+scalar ISO8601Date
+
+"An ISO 8601-encoded datetime"
+scalar ISO8601DateTime
+
+"Represents untyped JSON"
+scalar JSON
+
+scalar Upload
+
+input AccountFilter {
+    bank: BankFilter
+    bankId: IDFilter
+    createdAt: DateFilter
+    currency: StringFilter
+    id: IDFilter
+    isActive: BoolFilter
+    isConfirm: BoolFilter
+    isDefault: BoolFilter
+    name: StringFilter
+    number: StringFilter
+    ownerId: IDFilter
+    ownerType: StringFilter
+    position: IntFilter
+    updatedAt: DateFilter
+    user: UserFilter
+}
+
+input BankFilter {
+    code: StringFilter
+    createdAt: DateFilter
+    id: IDFilter
+    isActive: BoolFilter
+    name: StringFilter
+    swiftCode: StringFilter
+    updatedAt: DateFilter
+}
+
+input BankTransactionFilter {
+    account: StringFilter
+    amount: IntFilter
+    createdAt: DateFilter
+    customDescription: StringFilter
+    customerAccount: StringFilter
+    customerBank: StringFilter
+    customerName: StringFilter
+    description: StringFilter
+    id: IDFilter
+    isCaptured: BoolFilter
+    ref: StringFilter
+    targetId: IntFilter
+    targetType: StringFilter
+    transactionDate: DateFilter
+    typeCode: EnumStringFilter
+    updatedAt: DateFilter
+}
+
+input BankTransferFilter {
+    accountName: StringFilter
+    accountNumber: StringFilter
+    amount: IntFilter
+    bankCode: StringFilter
+    cgwId: IDFilter
+    createdAt: DateFilter
+    currency: StringFilter
+    description: StringFilter
+    id: IDFilter
+    number: StringFilter
+    status: EnumStringFilter
+    targetId: IDFilter
+    targetType: StringFilter
+    updatedAt: DateFilter
+}
+
+input BoolFilter {
+    "equals to"
+    eq: Boolean
+    "not equals to"
+    notEq: Boolean
+    "is null ?"
+    notNull: Boolean
+    "is null ?"
+    null: Boolean
+}
+
+input CategoryFilter {
+    ancestry: StringFilter
+    createdAt: DateFilter
+    id: IDFilter
+    name: StringFilter
+    updatedAt: DateFilter
+}
+
+input CgwFilter {
+    createdAt: DateFilter
+    id: IDFilter
+    isCredit: BoolFilter
+    name: StringFilter
+    status: EnumStringFilter
+    transferAccount: StringFilter
+    updatedAt: DateFilter
+}
+
+"Autogenerated input type of Create"
+input CreateInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    isActive: Boolean
+    isGlobal: Boolean
+    name: String!
+    position: Int!
+    regionId: ID
+}
+
+input DateFilter {
+    "equals to"
+    eq: String
+    "Greater than"
+    gt: String
+    "Greater than or equals"
+    gteq: String
+    "Less than"
+    lt: String
+    "Less than or equals"
+    lteq: String
+    "not equals to"
+    notEq: String
+    "is null ?"
+    notNull: Boolean
+    "is null ?"
+    null: Boolean
+}
+
+"Autogenerated input type of Destroy"
+input DestroyInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    id: ID!
+}
+
+input EnumStringFilter {
+    "equals to"
+    eq: String
+    "in: Matches any values in giver array"
+    in: [String!]
+    "not equals to"
+    notEq: String
+    "in: Matches none of values in giver array"
+    notIn: [String!]
+    "is null ?"
+    notNull: Boolean
+    "is null ?"
+    null: Boolean
+}
+
+input IDFilter {
+    "is null ?"
+    blank: Boolean
+    "equals to"
+    eq: ID
+    "Greater than"
+    gt: Int
+    "Greater than or equals"
+    gteq: Int
+    "in: Matches any values in giver array"
+    in: [ID!]
+    "Less than"
+    lt: Int
+    "Less than or equals"
+    lteq: Int
+    "not equals to"
+    notEq: ID
+    "in: Matches none of values in giver array"
+    notIn: [ID!]
+    "Starts with"
+    start: Int
+}
+
+input IntFilter {
+    "is blank ?"
+    blank: Boolean
+    "equals to"
+    eq: Float
+    "Greater than"
+    gt: Float
+    "Greater than or equals"
+    gteq: Float
+    "in: Matches none of values in giver array"
+    in: [Float!]
+    "Less than"
+    lt: Float
+    "Less than or equals"
+    lteq: Float
+    "not equals to"
+    notEq: Float
+    "in: Matches none of values in giver array"
+    notIn: [Float!]
+    "is null ?"
+    null: Boolean
+}
+
+input JobStatusFilter {
+    createdAt: DateFilter
+    id: IDFilter
+    jobId: StringFilter
+    jobType: StringFilter
+    status: StringFilter
+    updatedAt: DateFilter
+    userId: IDFilter
+}
+
+input PaymentMethodFilter {
+    createdAt: DateFilter
+    currency: StringFilter
+    description: StringFilter
+    id: IDFilter
+    name: StringFilter
+    status: EnumStringFilter
+    type: StringFilter
+    updatedAt: DateFilter
+}
+
+input PaymentPaymentFilter {
+    amount: IntFilter
+    captured: BoolFilter
+    createdAt: DateFilter
+    id: IDFilter
+    method: PaymentMethodFilter
+    number: StringFilter
+    ownerId: IDFilter
+    ownerType: StringFilter
+    source: PaymentSourceFilter
+    state: EnumStringFilter
+    targetId: IDFilter
+    targetType: StringFilter
+    updatedAt: DateFilter
+}
+
+input PaymentSourceFilter {
+    createdAt: DateFilter
+    id: IDFilter
+    idx: StringFilter
+    idx2: StringFilter
+    updatedAt: DateFilter
+    user: UserFilter
+}
+
+input PhoneFilter {
+    createdAt: DateFilter
+    id: IDFilter
+    phone: StringFilter
+    updatedAt: DateFilter
+}
+
+input SortFilter {
+    direction: SortDirection
+    field: String!
+}
+
+input StringFilter {
+    "is blank ?"
+    blank: Boolean
+    "contains"
+    cont: String
+    "ends with"
+    end: String
+    "equals to"
+    eq: String
+    "in: Matches any values in giver array"
+    in: [String!]
+    "not equals to"
+    notEq: String
+    "in: Matches none of values in giver array"
+    notIn: [String!]
+    "is null ?"
+    notNull: Boolean
+    "is null ?"
+    null: Boolean
+    "starts with"
+    start: String
+}
+
+"Autogenerated input type of Update"
+input UpdateInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    id: ID!
+    isActive: Boolean
+    isGlobal: Boolean
+    name: String
+    position: Int
+}
+
+input UserFilter {
+    createdAt: DateFilter
+    email: StringFilter
+    emailConfirmed: BoolFilter
+    firstName: StringFilter
+    id: IDFilter
+    lastName: StringFilter
+    lockedAt: DateFilter
+    phone: StringFilter
+    phoneConfirmed: BoolFilter
+    role: EnumStringFilter
+    status: EnumStringFilter
+    updatedAt: DateFilter
+    username: StringFilter
+}
+
+"Autogenerated input type of UserUpdate"
+input UserUpdateInput {
+    avatar: Upload
+    birthday: ISO8601Date
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    email: String
+    familyName: String
+    firstName: String
+    id: ID
+    lastName: String
+    location: String
+    middleName: String
+    mobile: String
+    role: Role
+    status: Status
+    username: String
+}
+
+input WalletFilter {
+    availableAmount: IntFilter
+    balance: IntFilter
+    createdAt: DateFilter
+    freezeAmount: IntFilter
+    id: IDFilter
+    name: StringFilter
+    ownerId: IDFilter
+    ownerType: StringFilter
+    status: EnumStringFilter
+    type: StringFilter
+    updatedAt: DateFilter
+}
+
+input WalletTransactionFilter {
+    amount: IntFilter
+    authorizedAt: DateFilter
+    authorizedById: IDFilter
+    balance: IntFilter
+    category: EnumStringFilter
+    createdAt: DateFilter
+    date: DateFilter
+    description: StringFilter
+    dueDate: DateFilter
+    id: IDFilter
+    number: StringFilter
+    sourceId: IDFilter
+    sourceType: StringFilter
+    status: EnumStringFilter
+    transactionAt: DateFilter
+    typeCode: EnumStringFilter
+    updatedAt: DateFilter
+    wallet: WalletFilter
+    walletId: IDFilter
+    walletTransactionId: IDFilter
+    walletType: EnumStringFilter
+}
+
+"Autogenerated input type of Withdraw"
+input WithdrawInput {
+    amount: Float!
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    description: String
+    "Wallet id"
+    id: ID!
+    message: String
+}
+
+"Autogenerated input type of assignBankTransaction"
+input assignBankTransactionInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    id: ID!
+    targetId: ID!
+}
+
+"Autogenerated input type of assignPayment"
+input assignPaymentInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    id: ID!
+    targetId: ID!
+}
+
+"Autogenerated input type of authorizeWalletWithdraw"
+input authorizeWalletWithdrawInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    ids: [ID!]!
+}
+
+"Autogenerated input type of bankAccountCreate"
+input bankAccountCreateInput {
+    bankId: ID!
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    currency: String
+    isActive: Boolean
+    isConfirm: Boolean
+    isDefault: Boolean
+    name: String!
+    number: String!
+    ownerId: ID!
+    position: Int
+}
+
+"Autogenerated input type of bankAccountDeactivate"
+input bankAccountDeactivateInput {
+    bankId: ID!
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    id: ID!
+}
+
+"Autogenerated input type of bankAccountDestroy"
+input bankAccountDestroyInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    id: ID!
+}
+
+"Autogenerated input type of bankAccountMakeDefault"
+input bankAccountMakeDefaultInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    id: ID!
+}
+
+"Autogenerated input type of bankAccountUpdate"
+input bankAccountUpdateInput {
+    bankId: ID
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    currency: String
+    id: ID!
+    isActive: Boolean
+    isConfirm: Boolean
+    isDefault: Boolean
+    name: String
+    number: String
+    ownerId: ID
+    ownerType: String
+    position: Int
+    preferences: JSON
+}
+
+"Autogenerated input type of bankCgwCreate"
+input bankCgwCreateInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    isCredit: Boolean
+    minBalance: Float
+    name: String!
+    preferences: JSON
+    status: BankCgwStatus
+    transferAccount: String!
+    transferPassword: String!
+    transferUsername: String!
+    type: String!
+}
+
+"Autogenerated input type of bankCgwStatements"
+input bankCgwStatementsInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    id: ID!
+    params: JSON
+}
+
+"Autogenerated input type of bankCgwUpdate"
+input bankCgwUpdateInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    id: ID!
+    isCredit: Boolean
+    minBalance: Float
+    name: String
+    preferences: JSON
+    status: BankCgwStatus
+    transferAccount: String
+    transferPassword: String
+    transferUsername: String
+    type: String
+}
+
+"Autogenerated input type of bankTransactionCaptureManual"
+input bankTransactionCaptureManualInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    customDescription: String!
+    id: ID!
+}
+
+"Autogenerated input type of bankTransactionMock"
+input bankTransactionMockInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+}
+
+"Autogenerated input type of bankTransferResend"
+input bankTransferResendInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    id: ID!
+}
+
+"Autogenerated input type of bankUpdate"
+input bankUpdateInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    code: String
+    icon: Upload
+    id: ID!
+    isActive: Boolean
+    name: String
+    preferences: JSON
+    swiftCode: String
+}
+
+"Autogenerated input type of checkAccountName"
+input checkAccountNameInput {
+    accountNumber: String!
+    bankCode: String
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    ownerType: String
+}
+
+"Autogenerated input type of confirmableConfirm"
+input confirmableConfirmInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    id: ID!
+    token: String!
+}
+
+"Autogenerated input type of confirmableResend"
+input confirmableResendInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    id: ID!
+}
+
+"Autogenerated input type of cronCreate"
+input cronCreateInput {
+    arguments: JSON
+    class: String!
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    cron: String!
+    name: String!
+}
+
+"Autogenerated input type of emailRegister"
+input emailRegisterInput {
+    appScreen: String
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    email: String!
+    id: ID
+}
+
+"Autogenerated input type of generateCheckSum"
+input generateCheckSumInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    data: String!
+}
+
+"Autogenerated input type of generateLoanReport"
+input generateLoanReportInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    merchantId: ID
+    "Report parameters"
+    params: JSON
+    storeId: ID
+    "Report template"
+    template: String
+}
+
+"Autogenerated input type of mobileRegister"
+input mobileRegisterInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    id: ID
+    phone: String!
+}
+
+"Autogenerated input type of passwordChange"
+input passwordChangeInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    confirmPassword: String!
+    currentPassword: String!
+    id: ID
+    newPassword: String!
+}
+
+"Autogenerated input type of passwordCheck"
+input passwordCheckInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    currentPassword: String!
+}
+
+"Autogenerated input type of passwordForget"
+input passwordForgetInput {
+    appScreen: String
+    channel: ReceiveTokenChannel!
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    identify: String!
+}
+
+"Autogenerated input type of passwordRegister"
+input passwordRegisterInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    confirmPassword: String!
+    emailSid: ID!
+    locale: String
+    password: String!
+    phoneSid: ID!
+}
+
+"Autogenerated input type of passwordReset"
+input passwordResetInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    confirmPassword: String!
+    confirmationId: ID!
+    newPassword: String!
+}
+
+"Autogenerated input type of paymentMethodCreate"
+input paymentMethodCreateInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    currency: String
+    description: String
+    image: Upload
+    name: String!
+    preferences: JSON
+    status: MethodStatus
+    type: String!
+}
+
+"Autogenerated input type of paymentMethodUpdate"
+input paymentMethodUpdateInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    currency: String
+    description: String
+    id: ID!
+    image: Upload
+    name: String
+    preferences: JSON
+    status: MethodStatus
+}
+
+"Autogenerated input type of paymentPaymentCapture"
+input paymentPaymentCaptureInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    id: ID!
+}
+
+"Autogenerated input type of paymentPaymentCreate"
+input paymentPaymentCreateInput {
+    amount: Float
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    methodId: ID!
+    params: JSON
+    targetId: ID!
+}
+
+"Autogenerated input type of userChangeState"
+input userChangeStateInput {
+    action: ChangeStateAction!
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    note: String
+    userId: ID!
+}
+
+"Autogenerated input type of userCreate"
+input userCreateInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    faceIdToken: String
+    firstName: String!
+    invitationToken: String!
+    lastName: String!
+    password: String!
+    phoneSid: ID!
+    username: String
+}
+
+"Autogenerated input type of userDelete"
+input userDeleteInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    id: ID
+    password: String
+}
+
+"Autogenerated input type of userDisable"
+input userDisableInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    email: String!
+}
+
+"Autogenerated input type of userFindByPhone"
+input userFindByPhoneInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    phone: String!
+}
+
+"Autogenerated input type of walletTransactionChange"
+input walletTransactionChangeInput {
+    "A unique identifier for the client performing the mutation."
+    clientMutationId: String
+    "transaction id"
+    id: ID!
+    message: String
+    status: TransactionStatus!
+}

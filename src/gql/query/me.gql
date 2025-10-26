@@ -1,0 +1,19 @@
+query me {
+    me {
+        id
+        avatar {
+            attachmentId
+            url
+        }
+
+        username
+        firstName
+        lastName
+        role
+        email
+        phone
+        createdAt
+        updatedAt
+        rememberCreatedAt
+    }
+}

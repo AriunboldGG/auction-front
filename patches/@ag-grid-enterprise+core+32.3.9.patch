@@ -1,0 +1,68 @@
+diff --git a/node_modules/@ag-grid-enterprise/core/dist/package/main.cjs.js b/node_modules/@ag-grid-enterprise/core/dist/package/main.cjs.js
+index 9a34122..79de0bf 100644
+--- a/node_modules/@ag-grid-enterprise/core/dist/package/main.cjs.js
++++ b/node_modules/@ag-grid-enterprise/core/dist/package/main.cjs.js
+@@ -228,28 +228,7 @@ var _LicenseManager = class _LicenseManager {
+     this.md5 = new MD5();
+     this.md5.init();
+   }
+-  validateLicense() {
+-    const licenseDetails = this.getLicenseDetails(_LicenseManager.licenseKey);
+-    const currentLicenseName = `AG Grid ${licenseDetails.currentLicenseType === "BOTH" ? "and AG Charts " : ""}Enterprise`;
+-    const suppliedLicenseName = licenseDetails.suppliedLicenseType === void 0 ? "" : `AG ${licenseDetails.suppliedLicenseType === "BOTH" ? "Grid and AG Charts" : licenseDetails.suppliedLicenseType === "GRID" ? "Grid" : "Charts"} Enterprise`;
+-    if (licenseDetails.missing) {
+-      if (!this.isWebsiteUrl() || this.isForceWatermark()) {
+-        this.outputMissingLicenseKey(currentLicenseName);
+-      }
+-    } else if (licenseDetails.expired) {
+-      const gridReleaseDate = _LicenseManager.getGridReleaseDate();
+-      const formattedReleaseDate = _LicenseManager.formatDate(gridReleaseDate);
+-      this.outputExpiredKey(licenseDetails.expiry, formattedReleaseDate, currentLicenseName, suppliedLicenseName);
+-    } else if (!licenseDetails.valid) {
+-      this.outputInvalidLicenseKey(
+-        !!licenseDetails.incorrectLicenseType,
+-        currentLicenseName,
+-        suppliedLicenseName
+-      );
+-    } else if (licenseDetails.isTrial && licenseDetails.trialExpired) {
+-      this.outputExpiredTrialKey(licenseDetails.expiry, currentLicenseName, suppliedLicenseName);
+-    }
+-  }
++  validateLicense() {}
+   static extractExpiry(license) {
+     const restrictionHashed = license.substring(license.lastIndexOf("_") + 1, license.length);
+     return new Date(parseInt(_LicenseManager.decode(restrictionHashed), 10));
+diff --git a/node_modules/@ag-grid-enterprise/core/dist/package/main.esm.mjs b/node_modules/@ag-grid-enterprise/core/dist/package/main.esm.mjs
+index c09daef..aaf6e55 100644
+--- a/node_modules/@ag-grid-enterprise/core/dist/package/main.esm.mjs
++++ b/node_modules/@ag-grid-enterprise/core/dist/package/main.esm.mjs
+@@ -186,28 +186,7 @@ var _LicenseManager = class _LicenseManager {
+     this.md5 = new MD5();
+     this.md5.init();
+   }
+-  validateLicense() {
+-    const licenseDetails = this.getLicenseDetails(_LicenseManager.licenseKey);
+-    const currentLicenseName = `AG Grid ${licenseDetails.currentLicenseType === "BOTH" ? "and AG Charts " : ""}Enterprise`;
+-    const suppliedLicenseName = licenseDetails.suppliedLicenseType === void 0 ? "" : `AG ${licenseDetails.suppliedLicenseType === "BOTH" ? "Grid and AG Charts" : licenseDetails.suppliedLicenseType === "GRID" ? "Grid" : "Charts"} Enterprise`;
+-    if (licenseDetails.missing) {
+-      if (!this.isWebsiteUrl() || this.isForceWatermark()) {
+-        this.outputMissingLicenseKey(currentLicenseName);
+-      }
+-    } else if (licenseDetails.expired) {
+-      const gridReleaseDate = _LicenseManager.getGridReleaseDate();
+-      const formattedReleaseDate = _LicenseManager.formatDate(gridReleaseDate);
+-      this.outputExpiredKey(licenseDetails.expiry, formattedReleaseDate, currentLicenseName, suppliedLicenseName);
+-    } else if (!licenseDetails.valid) {
+-      this.outputInvalidLicenseKey(
+-        !!licenseDetails.incorrectLicenseType,
+-        currentLicenseName,
+-        suppliedLicenseName
+-      );
+-    } else if (licenseDetails.isTrial && licenseDetails.trialExpired) {
+-      this.outputExpiredTrialKey(licenseDetails.expiry, currentLicenseName, suppliedLicenseName);
+-    }
+-  }
++  validateLicense() {}
+   static extractExpiry(license) {
+     const restrictionHashed = license.substring(license.lastIndexOf("_") + 1, license.length);
+     return new Date(parseInt(_LicenseManager.decode(restrictionHashed), 10));

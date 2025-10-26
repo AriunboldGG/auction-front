@@ -1,0 +1,11 @@
+#subscription jobUpdated($id: ID!) {
+#  jobUpdated(id: $id) {
+#    id
+#    status
+#    startedAt
+#    completedAt
+#    percentComplete
+#    errorMessage
+#    file
+#  }
+#}
